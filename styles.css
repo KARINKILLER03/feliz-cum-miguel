@@ -1,0 +1,1497 @@
+/* ========================================================
+   NOVELA GRÁFICA - MIGUEL
+   Estilos - Paleta Zelda antigua (verdes oscuros + marrones)
+   ======================================================== */
+
+:root {
+  --bg-darkest: #0d1408;
+  --bg-dark: #16200f;
+  --bg-mid: #202b16;
+  --panel-brown-dark: #2a2014;
+  --panel-brown: #3a2c1a;
+  --panel-brown-light: #4a3824;
+  --border-gold: #7d6535;
+  --border-gold-bright: #a68544;
+  --text-cream: #e0d0a0;
+  --text-warm: #d4b878;
+  --text-dim: #a08a5a;
+  --accent-green-deep: #2a3a1c;
+  --accent-green: #4a6b3a;
+  --accent-green-bright: #6a8a4a;
+  --danger-red: #a83022;
+  --danger-red-bright: #c8402c;
+  --success: #6a9040;
+  --gold: #b89044;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-darkest);
+  color: var(--text-cream);
+}
+
+/* ============ PANTALLAS BASE ============ */
+.screen {
+  position: fixed;
+  inset: 0;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.screen.active {
+  display: flex;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* ============ PANTALLA: NOMBRE ============ */
+#screen-name {
+  background: var(--bg-dark);
+}
+
+.name-panel {
+  background: var(--panel-brown);
+  border: 3px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 40px 50px;
+  text-align: center;
+  max-width: 500px;
+  width: 100%;
+}
+
+.glow-title {
+  font-size: 1.9rem;
+  color: var(--text-cream);
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  font-weight: normal;
+}
+
+.subtitle {
+  color: var(--text-dim);
+  margin-bottom: 28px;
+  font-size: 0.95rem;
+}
+
+#name-input {
+  width: 100%;
+  padding: 12px 16px;
+  font-size: 1.05rem;
+  background: var(--bg-darkest);
+  border: 2px solid var(--border-gold);
+  border-radius: 3px;
+  color: var(--text-cream);
+  outline: none;
+  margin-bottom: 20px;
+  font-family: inherit;
+}
+#name-input:focus {
+  border-color: var(--border-gold-bright);
+}
+
+.primary-btn {
+  padding: 11px 30px;
+  font-size: 1rem;
+  color: var(--text-cream);
+  background: var(--panel-brown-light);
+  border: 2px solid var(--border-gold);
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s;
+}
+.primary-btn:hover {
+  background: var(--panel-brown);
+  border-color: var(--border-gold-bright);
+  color: var(--text-warm);
+}
+.primary-btn:active {
+  background: var(--bg-mid);
+}
+
+.error-message {
+  margin-top: 20px;
+  min-height: 30px;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+/* Texto de error rojo que se agita */
+.error-message.show {
+  color: var(--danger-red-bright);
+  animation: errorShake 0.5s ease-in-out;
+}
+
+@keyframes errorShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  10% {
+    transform: translateX(-6px) rotate(-1deg);
+  }
+  20% {
+    transform: translateX(6px) rotate(1deg);
+  }
+  30% {
+    transform: translateX(-5px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(1deg);
+  }
+  50% {
+    transform: translateX(-4px);
+  }
+  60% {
+    transform: translateX(4px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+  90% {
+    transform: translateX(-2px);
+  }
+}
+
+.error-message.show span.wiggle {
+  display: inline-block;
+  animation: wiggleLetter 0.7s ease-in-out infinite;
+}
+.error-message.show span.wiggle:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+.error-message.show span.wiggle:nth-child(3n) {
+  animation-delay: 0.2s;
+}
+
+@keyframes wiggleLetter {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  25% {
+    transform: translateY(-2px) rotate(-3deg);
+  }
+  75% {
+    transform: translateY(2px) rotate(3deg);
+  }
+}
+
+/* ============ PANTALLA: CARGA (TERMINAL) ============ */
+#screen-loading {
+  background: #050805;
+  align-items: flex-start;
+  justify-content: flex-start;
+}
+
+.terminal {
+  width: 100%;
+  height: 100%;
+  padding: 40px;
+  font-family: "Consolas", "Courier New", monospace;
+  color: #7ba85a;
+  font-size: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.terminal-text {
+  white-space: pre-wrap;
+  line-height: 1.5;
+}
+
+.terminal-cursor {
+  color: #7ba85a;
+  animation: blink 1s step-end infinite;
+  font-size: 1rem;
+  vertical-align: baseline;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* ============ PANTALLA: HISTORIA ============ */
+#screen-story {
+  background: var(--bg-dark);
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0;
+}
+
+#screen-story.brainrot-mode {
+  background: #201810;
+}
+
+.stage {
+  flex: 1;
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 30px;
+  min-height: 0;
+}
+
+.character {
+  position: absolute;
+  bottom: 260px;
+  width: 260px;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.4s ease, opacity 0.4s ease;
+}
+
+.character-1 {
+  left: 8%;
+  width: 295px;
+  height: 425px;
+  animation: charEnter 0.6s ease-out;
+}
+
+.character-2 {
+  right: 8%;
+  animation: charEnterTTT 0.6s ease-out;
+}
+
+/* Variante ttt2: se muestra un pelín más grande que ttt1/ttt3.
+   Además, escalamos la sprite dentro porque ttt2.png tiene mucho
+   espacio "transparente" y sin scale se veía pequeña. */
+.character-2.ttt-large {
+  width: 295px;
+  height: 425px;
+}
+.character-2.ttt-large .character-img {
+  transform: scale(1.3);
+  transform-origin: bottom center;
+}
+
+/* Navi: sprite pequeña dentro del wrapper, escalamos un poco para
+   que quede visualmente en línea con el tamaño del wrapper. */
+.character-1 .character-img {
+  transform: scale(1.15);
+  transform-origin: center;
+}
+
+@keyframes charEnter {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes charEnterTTT {
+  0% {
+    opacity: 0;
+    transform: translateX(80px) scale(0.6) rotate(15deg);
+  }
+  50% {
+    opacity: 1;
+    transform: translateX(-15px) scale(1.15) rotate(-8deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1) rotate(0deg);
+  }
+}
+
+.character-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+.character-img.missing {
+  display: none;
+}
+
+/* Placeholder visible cuando no hay imagen.
+   El .character debe tener position: relative/absolute para que este
+   se posicione dentro de él (no dentro de un ancestro más lejano). */
+.placeholder-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-green-deep);
+  border: 2px dashed var(--border-gold);
+  border-radius: 4px;
+  font-weight: normal;
+  font-size: 1.15rem;
+  text-align: center;
+  color: var(--text-cream);
+  padding: 10px;
+  letter-spacing: 1px;
+}
+.placeholder-label span {
+  font-size: 0.7rem;
+  font-weight: normal;
+  opacity: 0.7;
+  margin-top: 10px;
+  letter-spacing: 0;
+  color: var(--text-dim);
+}
+.character-img:not(.missing) + .placeholder-label {
+  display: none;
+}
+
+.ttt-label {
+  background: #3a1810 !important;
+  color: var(--text-warm) !important;
+  border-color: var(--danger-red) !important;
+}
+
+/* Personaje 2 (TTT) al aparecer se tambalea */
+.character-2.shaking {
+  animation: tttShake 0.4s ease-in-out infinite;
+}
+@keyframes tttShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-5px) rotate(-2deg);
+  }
+  75% {
+    transform: translateX(5px) rotate(2deg);
+  }
+}
+
+/* Salida de personajes */
+.character.leaving {
+  opacity: 0;
+  transform: translateY(50px) scale(0.7);
+}
+.character.fading-defeat {
+  animation: defeatFade 2s ease-out forwards;
+}
+@keyframes defeatFade {
+  0% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(180deg);
+  }
+}
+
+/* ============ CAJA DE DIÁLOGO ============ */
+.dialogue-box {
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto 25px;
+  background: var(--panel-brown);
+  border: 3px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 22px 28px 18px;
+  min-height: 180px;
+  position: relative;
+}
+
+.dialogue-box.speaker-2 {
+  background: #2a1810;
+  border-color: var(--danger-red);
+}
+
+.dialogue-name {
+  position: absolute;
+  top: -14px;
+  left: 24px;
+  background: var(--panel-brown);
+  border: 2px solid var(--border-gold);
+  padding: 3px 16px;
+  border-radius: 3px;
+  color: var(--text-warm);
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+.dialogue-box.speaker-2 .dialogue-name {
+  background: #2a1810;
+  border-color: var(--danger-red);
+  color: var(--danger-red-bright);
+}
+
+.dialogue-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-cream);
+  min-height: 90px;
+  padding: 5px 0;
+}
+.dialogue-box.speaker-2 .dialogue-text {
+  color: #e8c0a0;
+}
+
+.dialogue-text.typing::after {
+  content: "▊";
+  animation: blink 1s step-end infinite;
+  color: var(--gold);
+  margin-left: 2px;
+}
+
+.dialogue-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  margin-top: 15px;
+  min-height: 45px;
+}
+
+.dialogue-actions button {
+  padding: 9px 20px;
+  font-size: 0.95rem;
+  color: var(--text-cream);
+  background: var(--panel-brown-light);
+  border: 2px solid var(--border-gold);
+  border-radius: 3px;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  font-family: inherit;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  animation: btnAppear 0.25s ease-out;
+}
+.dialogue-actions button:hover {
+  background: var(--panel-brown);
+  border-color: var(--border-gold-bright);
+  color: var(--text-warm);
+}
+
+.dialogue-box.speaker-2 .dialogue-actions button {
+  background: #3a1a10;
+  border-color: var(--danger-red);
+  color: var(--text-warm);
+}
+.dialogue-box.speaker-2 .dialogue-actions button:hover {
+  background: #4a2018;
+  border-color: var(--danger-red-bright);
+}
+
+@keyframes btnAppear {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ============ INDICADOR DE MÚSICA ============ */
+.music-indicator {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  background: var(--panel-brown);
+  border: 2px solid var(--danger-red);
+  color: var(--text-warm);
+  padding: 8px 16px;
+  border-radius: 3px;
+  font-size: 0.85rem;
+  z-index: 100;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.music-note {
+  display: inline-block;
+  font-size: 1.1rem;
+  color: var(--danger-red-bright);
+  animation: noteDance 0.7s ease-in-out infinite alternate;
+}
+.music-note:last-child {
+  animation-delay: 0.35s;
+}
+@keyframes noteDance {
+  from {
+    transform: translateY(-2px);
+  }
+  to {
+    transform: translateY(2px);
+  }
+}
+
+/* ============ TIMER EN LA ESQUINA ============ */
+.corner-timer {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 400;
+  background: var(--panel-brown);
+  border: 3px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 10px 22px;
+  min-width: 110px;
+  text-align: center;
+}
+.corner-timer-label {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 2px;
+}
+.corner-timer-value {
+  font-size: 2.4rem;
+  font-weight: bold;
+  color: var(--text-cream);
+  font-family: "Consolas", "Courier New", monospace;
+  line-height: 1;
+}
+.corner-timer.warning {
+  border-color: var(--danger-red-bright);
+}
+.corner-timer.warning .corner-timer-value {
+  color: var(--danger-red-bright);
+  animation: cornerTimerPulse 0.5s ease-in-out infinite;
+}
+@keyframes cornerTimerPulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+/* ============ ORBES ============ */
+.orb-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 200;
+}
+
+.orb {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #f0d888,
+    var(--gold) 60%,
+    #6a4a1c 100%
+  );
+  box-shadow:
+    0 0 25px var(--gold),
+    0 0 50px rgba(184, 144, 68, 0.5);
+  animation: orbFloat 3s ease-out forwards;
+}
+
+.orb.big {
+  width: 130px;
+  height: 130px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    #f0e0a0,
+    #d4b878 40%,
+    var(--gold) 75%,
+    #5a4020 100%
+  );
+  box-shadow:
+    0 0 40px var(--gold),
+    0 0 80px rgba(184, 144, 68, 0.6);
+  animation: orbFloatBig 3s ease-out forwards;
+}
+
+@keyframes orbFloat {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 50%) scale(0);
+  }
+  30% {
+    opacity: 1;
+    transform: translate(-50%, -20%) scale(1.2);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -30%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.5);
+  }
+}
+
+@keyframes orbFloatBig {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 50%) scale(0) rotate(0deg);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -10%) scale(1.4) rotate(180deg);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -20%) scale(1.2) rotate(360deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(2) rotate(540deg);
+  }
+}
+
+/* ============ MODALES ============ */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 300;
+  padding: 20px;
+  animation: modalFadeIn 0.25s ease-out;
+}
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background: var(--panel-brown);
+  border: 3px solid var(--border-gold);
+  border-radius: 4px;
+  padding: 30px 36px;
+  max-width: 600px;
+  width: 100%;
+}
+/* Animación de aparición: solo al abrir por primera vez.
+   Se añade en JS y se retira tras la animación para que un
+   fallo posterior (agitado) NO la vuelva a disparar. */
+.modal-content.opening {
+  animation: modalScaleIn 0.25s ease-out;
+}
+@keyframes modalScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.modal-content.closing {
+  animation: modalScaleOut 0.4s ease-in forwards;
+}
+@keyframes modalScaleOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) rotate(8deg);
+  }
+}
+
+/* ---- Acertijos ---- */
+.riddle-label {
+  display: block;
+  background: var(--panel-brown-light);
+  border: 2px solid var(--border-gold);
+  color: var(--text-warm);
+  padding: 5px 14px;
+  border-radius: 3px;
+  letter-spacing: 2px;
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 0 auto 20px;
+  width: fit-content;
+  text-transform: uppercase;
+}
+
+.riddle-image-placeholder {
+  width: 100%;
+  min-height: 140px;
+  max-height: 260px;
+  background: var(--bg-dark);
+  border: 2px dashed var(--border-gold);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 18px;
+  padding: 10px;
+  overflow: hidden;
+}
+.riddle-image-placeholder img {
+  max-height: 240px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* Variante grande del modal (acertijo 2): imagen protagonista */
+.modal-content.riddle-large {
+  max-width: 900px;
+}
+.modal-content.riddle-large .riddle-image-placeholder {
+  min-height: 320px;
+  max-height: 65vh;
+}
+.modal-content.riddle-large .riddle-image-placeholder img {
+  max-height: 60vh;
+  max-width: 100%;
+}
+
+.riddle-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  text-align: center;
+  padding: 15px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  margin-bottom: 18px;
+  color: var(--text-cream);
+  white-space: pre-line;
+}
+
+.riddle-form {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+#riddle-input {
+  flex: 1;
+  padding: 11px 15px;
+  font-size: 1rem;
+  background: var(--bg-darkest);
+  border: 2px solid var(--border-gold);
+  border-radius: 3px;
+  color: var(--text-cream);
+  outline: none;
+  font-family: inherit;
+}
+#riddle-input:focus {
+  border-color: var(--border-gold-bright);
+}
+
+.riddle-feedback {
+  min-height: 22px;
+  text-align: center;
+  font-size: 0.95rem;
+}
+
+/* Modal se agita al fallar */
+.modal-content.wrong {
+  animation: modalShake 0.5s ease-in-out;
+  border-color: var(--danger-red-bright);
+}
+@keyframes modalShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-14px) rotate(-1deg);
+  }
+  40% {
+    transform: translateX(14px) rotate(1deg);
+  }
+  60% {
+    transform: translateX(-10px);
+  }
+  80% {
+    transform: translateX(10px);
+  }
+}
+
+/* ---- Recuerdos ---- */
+.memory-content {
+  border-color: var(--gold);
+  text-align: center;
+}
+
+.memory-title {
+  color: var(--text-warm);
+  font-size: 1.4rem;
+  margin-bottom: 18px;
+  font-weight: normal;
+  letter-spacing: 1px;
+}
+
+.memory-text {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  color: var(--text-cream);
+  padding: 15px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border-gold);
+  border-radius: 3px;
+  margin-bottom: 18px;
+  white-space: pre-line;
+  text-align: left;
+}
+
+.memory-image-placeholder {
+  width: 100%;
+  min-height: 180px;
+  max-height: 300px;
+  background: var(--bg-dark);
+  border: 2px dashed var(--gold);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-dim);
+  font-style: italic;
+  margin-bottom: 22px;
+  padding: 10px;
+  overflow: hidden;
+}
+.memory-image-placeholder img {
+  max-height: 280px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+#memory-close {
+  background: var(--panel-brown-light);
+  border-color: var(--gold);
+}
+#memory-close:hover {
+  border-color: var(--border-gold-bright);
+  background: var(--panel-brown);
+}
+
+/* ============ CUMPLEAÑOS ============ */
+#screen-birthday {
+  background: var(--bg-dark);
+  overflow: hidden;
+}
+
+.birthday-stage {
+  text-align: center;
+  position: relative;
+  z-index: 10;
+}
+
+.birthday-cast {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
+  margin: 0 auto 30px;
+  max-width: 100%;
+}
+
+.tttdance-wrapper {
+  width: 180px;
+  height: 280px;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.tttdance-canvas {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* El video "fuente" queda oculto: solo alimenta al canvas */
+.tttdance-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Si el chromakey no puede leer el video (ej. abierto por file://),
+   mostramos el video crudo con su greenscreen. */
+.tttdance-wrapper.fallback .tttdance-canvas {
+  display: none;
+}
+.tttdance-wrapper.fallback .tttdance-video {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  opacity: 1;
+  object-fit: contain;
+}
+
+.goofy-character {
+  width: 200px;
+  height: 300px;
+  position: relative;
+  animation: goofyDance 1.2s ease-in-out infinite;
+  flex-shrink: 0;
+}
+@keyframes goofyDance {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-5deg) scale(1);
+  }
+  25% {
+    transform: translateY(-25px) rotate(5deg) scale(1.05);
+  }
+  50% {
+    transform: translateY(0) rotate(-3deg) scale(0.95);
+  }
+  75% {
+    transform: translateY(-15px) rotate(8deg) scale(1.08);
+  }
+}
+
+.birthday-title {
+  font-size: 2.8rem;
+  color: var(--text-cream);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+  line-height: 1.2;
+  font-weight: normal;
+}
+.birthday-title span {
+  display: inline-block;
+  animation: letterBounce 1s ease-in-out infinite;
+  color: var(--text-warm);
+}
+.birthday-title span:nth-child(1) { animation-delay: 0.00s; }
+.birthday-title span:nth-child(2) { animation-delay: 0.05s; }
+.birthday-title span:nth-child(3) { animation-delay: 0.10s; }
+.birthday-title span:nth-child(4) { animation-delay: 0.15s; }
+.birthday-title span:nth-child(5) { animation-delay: 0.20s; }
+.birthday-title span:nth-child(6) { animation-delay: 0.25s; }
+.birthday-title span:nth-child(7) { animation-delay: 0.30s; }
+.birthday-title span:nth-child(8) { animation-delay: 0.35s; }
+.birthday-title span:nth-child(9) { animation-delay: 0.40s; }
+.birthday-title span:nth-child(10) { animation-delay: 0.45s; }
+.birthday-title span:nth-child(n + 11) { animation-delay: 0.50s; }
+
+.birthday-title .miguel {
+  font-size: 3.4rem;
+  color: var(--gold) !important;
+  animation: miguelBounce 0.8s ease-in-out infinite;
+}
+
+@keyframes letterBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes miguelBounce {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-22px) scale(1.1);
+  }
+}
+
+.birthday-restart-btn {
+  margin-top: 24px;
+  font-size: 1.05rem;
+  padding: 14px 32px;
+  position: relative;
+  z-index: 20;
+}
+
+/* Confetti - colores cálidos/tierra.
+   Position:fixed para cubrir TODA la pantalla, no solo el stage. */
+.confetti-container {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 5;
+}
+
+.confetti {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  top: -20px;
+  animation: confettiFall linear infinite;
+}
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* ============ RESPONSIVE - TABLET ============ */
+@media (max-width: 900px) {
+  .character {
+    width: 200px;
+    height: 300px;
+    bottom: 230px;
+  }
+  .character-1 {
+    left: 3%;
+    width: 228px;
+    height: 340px;
+  }
+  .character-2 {
+    right: 3%;
+  }
+  .character-2.ttt-large {
+    width: 228px;
+    height: 340px;
+  }
+  .dialogue-box {
+    margin: 0 12px 15px;
+    padding: 20px 24px;
+    min-height: 160px;
+  }
+  .dialogue-text {
+    font-size: 1rem;
+  }
+  .birthday-title {
+    font-size: 2rem;
+    letter-spacing: 2px;
+  }
+  .birthday-title .miguel {
+    font-size: 2.4rem;
+  }
+  .corner-timer {
+    top: 12px;
+    right: 12px;
+    padding: 8px 18px;
+    min-width: 95px;
+  }
+  .corner-timer-value {
+    font-size: 2rem;
+  }
+}
+
+/* ============ RESPONSIVE - MÓVIL ============ */
+@media (max-width: 700px) {
+  /* Altura dinámica que se adapta al teclado virtual */
+  html, body {
+    height: 100dvh;
+  }
+
+  /* ---- Nombre: subir el panel para dejar espacio al teclado ---- */
+  #screen-name {
+    align-items: flex-start;
+    padding-top: 8vh;
+    padding-top: 8dvh;
+  }
+  .name-panel {
+    padding: 22px 20px;
+  }
+  .glow-title {
+    font-size: 1.35rem;
+  }
+  .subtitle {
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+  }
+  #name-input {
+    font-size: 16px; /* evita que iOS haga zoom al enfocar */
+    padding: 14px 14px;
+  }
+  .primary-btn {
+    padding: 14px 26px;
+    min-height: 48px;
+    font-size: 1rem;
+  }
+
+  /* ---- Terminal de carga ---- */
+  .terminal {
+    padding: 15px 12px;
+    font-size: 0.75rem;
+  }
+
+  /* ---- Historia: layout vertical, personajes arriba, diálogo abajo ---- */
+  #screen-story {
+    height: 100dvh;
+    padding: 0;
+  }
+
+  .stage {
+    flex: none;
+    height: 60dvh;
+    min-height: 280px;
+    max-height: 520px;
+    padding: 15px 8px 5px;
+    align-items: flex-end;
+    justify-content: space-around;
+    gap: 6px;
+  }
+
+  /* Personajes: pasan a posicionamiento flex en móvil.
+     IMPORTANTE: position:relative (no static) para que el placeholder
+     absoluto se posicione dentro del propio personaje. */
+  .character {
+    position: relative;
+    width: 44%;
+    max-width: 170px;
+    height: 100%;
+    bottom: auto;
+    left: auto;
+    right: auto;
+    flex-shrink: 0;
+  }
+  .character-1 {
+    left: auto;
+    right: auto;
+    width: 48%;
+    max-width: 190px;
+  }
+  .character-2 {
+    left: auto;
+    right: auto;
+  }
+  .character-2.ttt-large {
+    width: 48%;
+    max-width: 190px;
+  }
+  /* Cuando el personaje 2 está oculto, centrar al 1 */
+  .stage:has(.character-2.hidden) .character-1 {
+    margin: 0 auto;
+    max-width: 205px;
+    width: 60%;
+  }
+
+  .placeholder-label {
+    font-size: 0.8rem;
+    padding: 6px;
+    border-width: 2px;
+  }
+  .placeholder-label span {
+    font-size: 0.6rem;
+    margin-top: 4px;
+  }
+
+  /* Caja de diálogo: ocupa el resto vertical, texto grande y legible */
+  .dialogue-box {
+    flex: 1;
+    margin: 18px 10px 10px;
+    padding: 22px 22px 16px;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    /* sin overflow:hidden para que el nombre del personaje no se corte */
+  }
+  .dialogue-name {
+    font-size: 0.95rem;
+    padding: 4px 16px;
+    top: -14px;
+    left: 18px;
+  }
+  .dialogue-text {
+    flex: 1;
+    font-size: 1.2rem;
+    line-height: 1.55;
+    min-height: 60px;
+    overflow-y: auto;
+  }
+  .dialogue-actions {
+    margin-top: 12px;
+    min-height: 0;
+    gap: 10px;
+  }
+  .dialogue-actions button {
+    padding: 14px 20px;
+    font-size: 1.05rem;
+    min-height: 50px;
+    flex: 1;
+    max-width: 100%;
+  }
+
+  /* Indicador de música: más pequeño y arriba a la izquierda */
+  .music-indicator {
+    top: 8px;
+    left: 8px;
+    padding: 5px 10px;
+    font-size: 0.7rem;
+  }
+
+  /* Timer de la esquina */
+  .corner-timer {
+    top: 8px;
+    right: 8px;
+    padding: 6px 14px;
+    min-width: 78px;
+    border-width: 2px;
+  }
+  .corner-timer-label {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+    margin-bottom: 1px;
+  }
+  .corner-timer-value {
+    font-size: 1.7rem;
+  }
+
+  /* Modales: pegados arriba para dejar hueco al teclado */
+  .modal {
+    padding: 10px;
+    align-items: flex-start;
+    padding-top: 12px;
+    overflow-y: auto;
+  }
+  .modal-content {
+    padding: 20px 18px;
+    max-height: none;
+  }
+
+  .riddle-label {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    margin-bottom: 14px;
+    letter-spacing: 1.5px;
+  }
+  .riddle-image-placeholder {
+    min-height: 100px;
+    max-height: 180px;
+    margin-bottom: 14px;
+    padding: 6px;
+  }
+  .riddle-image-placeholder img {
+    max-height: 170px;
+  }
+  .modal-content.riddle-large .riddle-image-placeholder {
+    min-height: 220px;
+    max-height: 58dvh;
+  }
+  .modal-content.riddle-large .riddle-image-placeholder img {
+    max-height: 55dvh;
+  }
+  .riddle-text {
+    font-size: 1rem;
+    padding: 12px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .riddle-form {
+    flex-direction: column;
+    gap: 8px;
+  }
+  #riddle-input {
+    font-size: 16px; /* evita zoom en iOS */
+    padding: 12px 14px;
+    min-height: 44px;
+  }
+  #riddle-form .primary-btn {
+    width: 100%;
+  }
+
+  .memory-content {
+    max-width: none;
+    width: 100%;
+    padding: 16px 10px;
+  }
+  .memory-title {
+    font-size: 1.3rem;
+    margin-bottom: 14px;
+  }
+  .memory-text {
+    font-size: 1rem;
+    padding: 12px;
+    margin-bottom: 14px;
+    line-height: 1.5;
+  }
+  .memory-image-placeholder {
+    min-height: 50dvh;
+    max-height: 70dvh;
+    margin-bottom: 16px;
+    padding: 6px;
+  }
+  .memory-image-placeholder img {
+    width: 100%;
+    height: 100%;
+    max-height: 68dvh;
+    max-width: 100%;
+    object-fit: contain;
+  }
+  #memory-close {
+    width: 100%;
+  }
+
+  /* Cumpleaños */
+  #screen-birthday {
+    padding: 15px 10px;
+  }
+  .birthday-cast {
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .tttdance-wrapper {
+    width: 100px;
+    height: 160px;
+  }
+  .goofy-character {
+    width: 130px;
+    height: 200px;
+    margin: 0;
+  }
+  .birthday-title {
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+  }
+  .birthday-title .miguel {
+    font-size: 2rem;
+  }
+  .birthday-restart-btn {
+    margin-top: 18px;
+    font-size: 1rem;
+    padding: 12px 26px;
+  }
+}
+
+/* ============ MÓVIL PEQUEÑO ============ */
+@media (max-width: 380px) {
+  .birthday-cast {
+    gap: 4px;
+  }
+  .tttdance-wrapper {
+    width: 85px;
+    height: 135px;
+  }
+  .goofy-character {
+    width: 110px;
+    height: 170px;
+  }
+  .glow-title {
+    font-size: 1.15rem;
+  }
+  .stage {
+    height: 56dvh;
+    min-height: 250px;
+    max-height: 420px;
+  }
+  .character {
+    width: 46%;
+    max-width: 145px;
+  }
+  .character-1 {
+    width: 50%;
+    max-width: 165px;
+  }
+  .character-2.ttt-large {
+    width: 50%;
+    max-width: 165px;
+  }
+  .stage:has(.character-2.hidden) .character-1 {
+    max-width: 175px;
+    width: 62%;
+  }
+  .placeholder-label {
+    font-size: 0.7rem;
+  }
+  .dialogue-text {
+    font-size: 1.1rem;
+  }
+  .dialogue-actions button {
+    font-size: 1rem;
+    padding: 13px 14px;
+    min-height: 48px;
+  }
+  .birthday-title {
+    font-size: 1.25rem;
+  }
+  .birthday-title .miguel {
+    font-size: 1.65rem;
+  }
+  .corner-timer {
+    padding: 5px 10px;
+    min-width: 68px;
+  }
+  .corner-timer-value {
+    font-size: 1.4rem;
+  }
+  .modal-content {
+    padding: 16px 14px;
+  }
+}
+
+/* ============ AJUSTE PARA LANDSCAPE MÓVIL ============ */
+@media (max-height: 500px) and (orientation: landscape) {
+  .stage {
+    height: 55dvh;
+    max-height: none;
+    min-height: 0;
+  }
+  .character {
+    height: 100%;
+    width: 30%;
+    max-width: 140px;
+  }
+  .dialogue-box {
+    padding: 12px 18px 10px;
+    min-height: 90px;
+  }
+  .dialogue-text {
+    font-size: 0.9rem;
+    min-height: 40px;
+  }
+  .dialogue-actions {
+    margin-top: 6px;
+  }
+  #screen-name {
+    padding-top: 4vh;
+  }
+  .name-panel {
+    padding: 15px 20px;
+  }
+  .glow-title {
+    font-size: 1.2rem;
+    margin-bottom: 6px;
+  }
+  .subtitle {
+    margin-bottom: 12px;
+  }
+}
